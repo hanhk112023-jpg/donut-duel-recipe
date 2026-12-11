@@ -23,6 +23,7 @@ LIMIT = 1000  # the recipe itself runs 600 characters
 
 
 def serve():
+    assert len(RECIPE) <= LIMIT, "recipe must fit the character gate"
     text = " ".join(RECIPE.split())[:LIMIT].rstrip()
     destination = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     try:
